@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WhiteSail Motion / __MODE__</title><link rel="icon" href="data:,">
+<style>
+__FONTS__
+*{box-sizing:border-box}body{--black:#181917;--lime:#daff58;--bg:#f5f5ef;margin:0;background:var(--bg);color:var(--black);font:500 15px DM,sans-serif}
+header,.row,.bar,.tools,nav,footer{display:flex;align-items:center;gap:15px}header,.row,footer{justify-content:space-between}header{padding:18px 4%;border-bottom:1px solid #d9d9d1}
+header strong{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-1.45px}
+small,.k,footer{font:400 11px Mono,monospace;letter-spacing:.065em;text-transform:uppercase}
+small{letter-spacing:.01em;color:#5d625a;text-transform:none;font-size:12px}button,.btn{cursor:pointer;font:inherit;color:inherit;border:1px solid transparent;background:transparent;border-radius:9px;padding:10px 16px;transition:background .16s}
+button:hover,.btn:hover{background:#e7e8e1}button:disabled{opacity:.54;cursor:wait}.btn,button.primary,#play{background:var(--black);color:white}.primary:hover,.btn:hover,#play:hover{background:#42443c}
+:focus-visible{outline:3px solid #58753e;outline-offset:2px}
+main{max-width:1640px;width:92%;margin:35px auto 25px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,25%);gap:3.2%}
+h1{font-size:32px;letter-spacing:-1.65px;line-height:1.05;margin:0}h2{font-size:21px;letter-spacing:-.7px;margin:0}
+nav button{border-radius:40px;border-color:#cecec7;display:flex;gap:8px;align-items:center;padding:9px 17px}nav button[aria-pressed=true]{background:var(--black);color:white;border-color:transparent}
+nav i{width:12px;height:12px;border-radius:50%}
+#film{width:100%;height:auto;display:block;border-radius:15px;background:#121214;margin:22px auto 12px;aspect-ratio:16/9}
+#play{width:44px;height:44px;border-radius:50%;display:grid;place-content:center}
+.bar{padding:7px 0;font-size:13px}input[type=range]{flex:1;width:100px;accent-color:var(--black);cursor:pointer}
+.bar span{font:400 12px Mono}input[type=checkbox]{accent-color:var(--black)}.bar label{cursor:pointer}
+.tools{display:grid;grid-template-columns:3fr 4fr 4.5fr 3.5fr;gap:5px;margin-bottom:20px}
+.tools button{background:#e7e8e1;color:#4c504c;text-align:left;font-size:13px;padding:12px 14px;white-space:nowrap}
+.tools button.active{background:var(--lime);color:var(--black)}.tools button:hover{background:#d9dbcf}
+aside{border:1px solid #dedfd8;border-radius:18px;padding:20px 22px;align-self:start;background:#fff}
+#reset,#remove{font-size:13px;padding:6px 8px;text-decoration:underline}
+#fields{display:grid;gap:10px;padding-top:15px}#fields label{display:grid;gap:4px;color:#63665c;font-size:12px}
+#fields input{width:100%;font:500 15px DM;padding:8px 11px;color:var(--black);border:1px solid #dedfd9;border-radius:7px;background:#fafbf8}
+#add{border:1px dashed #aaaea2;width:100%;margin:19px 0 8px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding:14px;background:#f5f6f2}#add:hover{background:#edeee8}
+p{color:#57594f;font-size:13px;line-height:1.55;margin:3px 0}#status{color:#3c493c;max-width:90%;overflow-wrap:anywhere}#status.error{color:#ae2b1b}
+#stop{color:#b93722}footer{border-top:1px solid #d9d9d1;padding:18px 4%;color:#686a61}a{color:inherit}
+@media(max-width:960px){main{grid-template-columns:1fr;gap:20px}aside{order:2}#fields{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:23px}footer,.top{flex-wrap:wrap}header .k{display:none}}
+@media(max-width:565px){header strong{font-size:18px}header{gap:4px}header strong svg{width:26px}header strong{gap:4px;letter-spacing:-1px}.tools button{font-size:11px;text-align:center;padding:8px 3px}.tools{grid-template-columns:repeat(4,1fr)}main{margin:20px auto}nav,.bar{gap:7px}nav button{font-size:13px;padding:8px 11px}.bar span{font-size:10px}.bar label{font-size:12px}#fields{grid-template-columns:1fr}.primary{font-size:13px;padding:10px}footer{font-size:9px}}
+</style></head>
+<body>
+<header><strong><svg width="39" height="33" viewBox="0 0 44 36" aria-hidden="true"><path fill="currentColor" d="M1 9Q1 4 5 3L24 0Q29 0 29 4V26Q29 30 25 31L6 34Q1 35 1 30Z"/><rect x="8" y="4" width="34" height="30" rx="6" fill="currentColor" stroke="#f5f5ef" stroke-width="2.8"/><path d="M21 12L32 19L21 26Z" fill="#daff58"/></svg> WhiteSail Motion</strong>
+<span class="k">__MODE__ &nbsp; / &nbsp; 01</span><button id="export" class="primary">Export MP4 &nbsp; ↓</button></header>
+<main><section>
+<div class="row top"><h1>Motion studio</h1><nav id="choices" aria-label="Template"></nav></div>
+<canvas width="1920" height="1080" id="film" aria-label="Video preview"></canvas>
+<div class="bar"><button id="play" aria-label="Play">▶</button><input id="seek" aria-label="Playhead" type="range" min="0" max="15" step=".01" value="1.65"><span id="clock"></span><label id="song"><input id="music" type="checkbox" checked> Music</label></div>
+<div class="tools"><button>01 &nbsp; Hook</button><button>02 &nbsp; Demo</button><button>03 &nbsp; Feature</button><button>04 &nbsp; Outro</button></div>
+<div class="row"><p id="status" role="status">Ready. Edits last until you close or reload the page.</p><button id="stop" hidden>Cancel</button></div>
+</section>
+<aside><div class="row"><h2>Make it yours</h2><button id="reset">Reset</button></div><div id="fields"></div>
+<input type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" id="pick" hidden>
+<button id="add">＋ &nbsp; Add screenshot or video</button>
+<button id="remove" hidden>Remove media</button><p>Replace the sample in both demo scenes. Recordings use the first 8.5 seconds, muted. Short clips hold their last frame.</p></aside>
+</main>
+<footer><span>1920 × 1080 &nbsp; / &nbsp; 30 FPS &nbsp; / &nbsp; 15 SECONDS</span><span>Local only &nbsp; · &nbsp; Desktop Chrome &nbsp; · &nbsp; <a href="#licenses" id="credit">Licenses</a></span></footer>
+<dialog id="licenses" style="max-width:min(90vw,730px);border:0;border-radius:16px"><form method="dialog"><button class="primary">Close</button></form><pre style="white-space:pre-wrap;font:12px Mono;overflow-wrap:anywhere">__LICENSES__</pre></dialog>
+<script>__LIB__</script>
+<script>
+'use strict';
+__CONFIG__
+__SHARED__
+__STYLE__
+__CONTROLS__
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "whitesail-motion-free",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "mp4-muxer": "^5.2.2"
+  }
+}
