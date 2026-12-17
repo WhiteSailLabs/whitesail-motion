@@ -18,3 +18,7 @@ def build():
   tpl=tpl.replace('__'+key+'__',txt)
  (out/('Free.html')).write_text(tpl)
 build()
+
+# Keep the free web demo in sync with the offline build.
+if P('docs').is_dir():
+ (P('docs') / 'index.html').write_bytes(P('Free.html').read_bytes())
