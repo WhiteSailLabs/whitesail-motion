@@ -2,11 +2,11 @@
 
 用一张截图或一段录屏做 15 秒产品演示。素材留在本机，导出 1080p、30 帧的无水印静音 MP4。
 
-**[下载 Free.html](https://github.com/WhiteSailLabs/whitesail-motion/releases/latest/download/Free.html)** · [English](README.md)
+**[直接在线试用](https://whitesaillabs.github.io/whitesail-motion/)** · **[下载 Free.html](https://github.com/WhiteSailLabs/whitesail-motion/releases/latest/download/Free.html)** · [English](README.md)
 
 ![免费模板成片示例](docs/demo.gif)
 
-1. 在电脑上用 Google Chrome 打开下载的 HTML 文件。编辑器、字体和视频封装工具都在文件里，可离线运行。
+1. 在电脑上用 Google Chrome 直接在线试用，或下载 HTML 文件在本机打开。编辑器、字体和视频封装工具都在文件里，可离线运行。
 2. 点 **Add screenshot or video**，选择 16∶9 的截图或录屏。请先遮住素材里的账号、密钥和其他隐私信息。
 3. 修改开场、演示、功能和结尾的文案，点击场景预览。短英文的排版效果最好。
 4. 点 **Export MP4**，等下载开始再关闭。刷新或关闭页面会丢失本次编辑。

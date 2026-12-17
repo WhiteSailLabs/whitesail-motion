@@ -2,13 +2,13 @@
 
 Turn one screenshot or screen recording into a **15-second product video**. Edit seven lines of copy and export an MP4 right in desktop Chrome. Your footage stays on your computer.
 
-**[Download Free.html](https://github.com/WhiteSailLabs/whitesail-motion/releases/latest/download/Free.html)** · [简体中文](README.zh-CN.md) · [Report an issue](https://github.com/WhiteSailLabs/whitesail-motion/issues)
+**[Try in Chrome](https://whitesaillabs.github.io/whitesail-motion/)** · **[Download Free.html](https://github.com/WhiteSailLabs/whitesail-motion/releases/latest/download/Free.html)** · [简体中文](README.zh-CN.md) · [Report an issue](https://github.com/WhiteSailLabs/whitesail-motion/issues)
 
 ![15-second example showing the four scenes of the free monochrome template](docs/demo.gif)
 
 ## Make a video
 
-1. Download the HTML file above and open it in desktop Google Chrome. The editor, fonts and video muxer are bundled together. You can disconnect from the internet.
+1. Open the demo in desktop Google Chrome, or download the HTML file above for offline use. The editor, fonts and video muxer are bundled together. You can disconnect from the internet.
 2. Click **Add screenshot or video**. Try a 16:9 PNG, JPEG, WebP or H.264 MP4. Check for private information in your recording first.
 3. Write a short hook, two demo captions and a call to action. Stick to short English lines for the best fit. Click a scene to preview it.
 4. Click **Export MP4** and leave the tab open until the download starts. Export before reloading or closing the tab. Edits are held in memory.
